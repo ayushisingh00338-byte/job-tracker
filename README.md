@@ -15,7 +15,7 @@ A production-ready full-stack **Job Application & Interview Tracker** built with
 - **Authentication & Isolation:** JWT authentication (`HttpOnly` cookie + Bearer header support), `bcryptjs` password hashing, rate-limited auth routes, Zod schema validation, and strict per-user ownership checks.
 - **Interactive Kanban Pipeline:** 4-column board (`Wishlist`, `Applied`, `Interview`, `Offer`) plus a collapsible `Rejected` archive powered by `@hello-pangea/dnd` with optimistic UI updates and automatic rollback on API failure.
 - **URL-Synced Search & Filtering:** Search across company, role, and stack tags (`?search=`), filter by `priority`, `workMode`, and `dueSoon=true` (next 7 days) persisted via `useSearchParams`.
-- **PDF Resume Management:** 5MB max `application/pdf` upload with Multer, PDF magic-byte verification (`%PDF-`), protected static serving under `/uploads/resumes`, and clean storage abstraction (`server/src/services/storageService.js`) ready for S3/Cloudinary.
+- **PDF Resume Management:** 5MB max `application/pdf` upload with Multer, PDF magic-byte verification (`%PDF-`), protected static serving under `/uploads/resumes`, and clean storage abstraction (`apps/api/src/services/storageService.js`) ready for S3/Cloudinary.
 - **Notes, Deadlines & KPIs:** Slide-over drawer with Markdown notes editor/preview, datetime-local deadline reminders, 48-hour deadline & overdue alert banner, and top KPI stats strip.
 
 ---
@@ -23,11 +23,13 @@ A production-ready full-stack **Job Application & Interview Tracker** built with
 ## Project Structure
 ```text
 job-tracker/
-├── client/          # React + Vite + Tailwind CSS + Lucide Icons
-├── server/          # Express + Mongoose + Multer + Zod + JWT
-│   ├── seed.js      # Populates demo user & 8 SWE/SOC applications
-│   └── uploads/resumes/
-└── package.json     # Monorepo scripts
+├── apps/
+│   ├── web/         # React + Vite + Tailwind CSS + Lucide Icons
+│   └── api/         # Express + Mongoose + Multer + Zod + JWT
+│       ├── seed.js  # Populates demo user & 8 SWE/SOC applications
+│       └── uploads/resumes/
+├── package.json     # Monorepo scripts
+└── README.md
 ```
 
 ---
@@ -35,8 +37,8 @@ job-tracker/
 ## Setup & Running Locally
 
 1. **Configure environment variables:**
-   - Copy `server/.env.example` to `server/.env` and set `MONGO_URI` and `JWT_SECRET`.
-   - Copy `client/.env.example` to `client/.env` (`VITE_API_URL=http://localhost:5000/api`).
+   - Copy `apps/api/.env.example` to `apps/api/.env` and set `MONGO_URI` and `JWT_SECRET`.
+   - Copy `apps/web/.env.example` to `apps/web/.env` (`VITE_API_URL=http://localhost:5000/api`).
 
 2. **Install dependencies:**
    ```bash

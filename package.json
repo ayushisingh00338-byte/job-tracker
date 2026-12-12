@@ -4,11 +4,11 @@
   "private": true,
   "description": "Full-stack Job Application & Interview Tracker by Abhay Sharma",
   "scripts": {
-    "install:all": "npm --prefix server install && npm --prefix client install",
-    "dev": "concurrently -n \"SERVER,CLIENT\" -c \"cyan,magenta\" \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
-    "seed": "npm --prefix server run seed",
-    "build": "npm --prefix client run build",
-    "test": "npm --prefix server test"
+    "install:all": "npm --prefix apps/api install && npm --prefix apps/web install",
+    "dev": "concurrently -n \"API,WEB\" -c \"cyan,magenta\" \"npm --prefix apps/api run dev\" \"npm --prefix apps/web run dev\"",
+    "seed": "npm --prefix apps/api run seed",
+    "build": "npm --prefix apps/web run build",
+    "test": "npm --prefix apps/api test"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"
