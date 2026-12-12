@@ -2,8 +2,8 @@ import dotenv from 'dotenv';
 import bcrypt from 'bcryptjs';
 import mongoose from 'mongoose';
 import { connectDB } from './src/config/db.js';
-import User from './src/models/User.js';
-import Application from './src/models/Application.js';
+import User from './src/modules/auth/User.js';
+import Application from './src/modules/applications/Application.js';
 
 dotenv.config();
 

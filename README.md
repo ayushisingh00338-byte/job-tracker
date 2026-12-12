@@ -15,7 +15,7 @@ A production-ready full-stack **Job Application & Interview Tracker** built with
 - **Authentication & Isolation:** JWT authentication (`HttpOnly` cookie + Bearer header support), `bcryptjs` password hashing, rate-limited auth routes, Zod schema validation, and strict per-user ownership checks.
 - **Interactive Kanban Pipeline:** 4-column board (`Wishlist`, `Applied`, `Interview`, `Offer`) plus a collapsible `Rejected` archive powered by `@hello-pangea/dnd` with optimistic UI updates and automatic rollback on API failure.
 - **URL-Synced Search & Filtering:** Search across company, role, and stack tags (`?search=`), filter by `priority`, `workMode`, and `dueSoon=true` (next 7 days) persisted via `useSearchParams`.
-- **PDF Resume Management:** 5MB max `application/pdf` upload with Multer, PDF magic-byte verification (`%PDF-`), protected static serving under `/uploads/resumes`, and clean storage abstraction (`apps/api/src/services/storageService.js`) ready for S3/Cloudinary.
+- **PDF Resume Management:** 5MB max `application/pdf` upload with Multer, PDF magic-byte verification (`%PDF-`), protected static serving under `/uploads/resumes`, and clean storage abstraction (`apps/api/src/modules/applications/storageService.js`) ready for S3/Cloudinary.
 - **Notes, Deadlines & KPIs:** Slide-over drawer with Markdown notes editor/preview, datetime-local deadline reminders, 48-hour deadline & overdue alert banner, and top KPI stats strip.
 
 ---
@@ -24,9 +24,22 @@ A production-ready full-stack **Job Application & Interview Tracker** built with
 ```text
 job-tracker/
 ├── apps/
-│   ├── web/         # React + Vite + Tailwind CSS + Lucide Icons
-│   └── api/         # Express + Mongoose + Multer + Zod + JWT
-│       ├── seed.js  # Populates demo user & 8 SWE/SOC applications
+│   ├── web/
+│   │   └── src/
+│   │       ├── app/                 # App bootstrap, router, global styles
+│   │       ├── features/
+│   │       │   ├── applications/   # Dashboard, Kanban, application UI and helpers
+│   │       │   └── auth/            # Auth state and login/register screens
+│   │       └── shared/              # API client, shared UI, toast and developer info
+│   └── api/
+│       ├── src/
+│       │   ├── config/              # Database connection
+│       │   ├── modules/
+│       │   │   ├── applications/   # Application model, routes, logic, upload/storage
+│       │   │   └── auth/            # User model, auth routes, logic and validation
+│       │   └── shared/              # Cross-module middleware
+│       ├── seed.js
+│       ├── tests/
 │       └── uploads/resumes/
 ├── package.json     # Monorepo scripts
 └── README.md

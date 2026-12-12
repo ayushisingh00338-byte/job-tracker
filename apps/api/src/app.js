@@ -5,12 +5,12 @@ import cookieParser from 'cookie-parser';
 import path from 'path';
 import fs from 'fs';
 
-import authRoutes from './routes/authRoutes.js';
-import applicationRoutes from './routes/applicationRoutes.js';
-import Application from './models/Application.js';
-import { requireAuth } from './middleware/auth.js';
-import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
-import { storageService } from './services/storageService.js';
+import authRoutes from './modules/auth/authRoutes.js';
+import applicationRoutes from './modules/applications/applicationRoutes.js';
+import Application from './modules/applications/Application.js';
+import { requireAuth } from './modules/auth/auth.js';
+import { errorHandler, notFoundHandler } from './shared/middleware/errorHandler.js';
+import { storageService } from './modules/applications/storageService.js';
 
 export function createApp() {
   const app = express();

@@ -7,7 +7,7 @@ import request from 'supertest';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 
 import { createApp } from '../src/app.js';
-import { storageService } from '../src/services/storageService.js';
+import { storageService } from '../src/modules/applications/storageService.js';
 
 let mongod;
 let app;
@@ -220,8 +220,8 @@ test('PDF resume upload validation, protected static serving, and cleanup on del
 
 test('Seed script populates demo user and 8 realistic applications across all Kanban columns', async () => {
   const { seedDatabase } = await import('../seed.js');
-  const { default: User } = await import('../src/models/User.js');
-  const { default: Application } = await import('../src/models/Application.js');
+  const { default: User } = await import('../src/modules/auth/User.js');
+  const { default: Application } = await import('../src/modules/applications/Application.js');
 
   process.env.MONGO_URI = mongod.getUri();
   await seedDatabase({ closeConnection: false });
